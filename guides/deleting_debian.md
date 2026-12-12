@@ -48,3 +48,28 @@ UEFI stores bootloaders on a small FAT32 **EFI System Partition (ESP)** (usually
    list disk
    select disk 0
    list partition
+   ```
+3. In the `diskpart` output, identify the small FAT32 EFI System Partition (usually 100–260 MB). It will often be marked as **System**. Select it by partition number, assign `S:`, and leave `diskpart`:
+   ```cmd
+   select partition N
+   assign letter=S
+   exit
+   ```
+   Replace `N` with the EFI partition number shown by `list partition`. Confirm that `S:` is the EFI partition before continuing.
+
+4. From the same elevated Command Prompt, delete only Debian's EFI folder:
+   ```cmd
+   dir S:\EFI
+   rmdir /s /q S:\EFI\debian
+   dir S:\EFI
+   ```
+   * **How to verify:** `EFI\debian` is absent from the second `dir` listing. The EFI folder for Windows (`EFI\Microsoft`) must remain untouched.
+
+5. Remove the temporary drive letter so it is not left assigned:
+   ```cmd
+   diskpart
+   select disk 0
+   select partition N
+   remove letter=S
+   exit
+   ```
