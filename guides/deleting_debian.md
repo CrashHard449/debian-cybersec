@@ -1,4 +1,5 @@
-# ☢️ If all goes wrong, and you have to nuke your Linux... dual-boot setup on a modern (2024+) budget HP laptop before anyone notices, here is the realistic timeline, the risks, and the step-by-step cleanup guide.
+# ☢️ If all goes wrong, and you have to nuke your Linux... 
+Dual-boot setup on a modern (2024+) budget HP laptop before anyone notices, here is the realistic timeline, the risks, and the step-by-step cleanup guide.
 
 ---
 
