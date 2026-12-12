@@ -23,3 +23,17 @@
 
 ## 🤝 Contributing
 This repo is shared with my study group. If you find a bug or want to add a script, please open an Issue or submit a Pull Request!
+
+
+
+## 🛠️ Featured Tools
+
+### 🛡️ FORT FORTRESS (`scripts/scanner.py`)
+A universal defensive and monitoring suite.
+* **Features:** Real-time ARP Spoofing IDS with active defense, Passive OS Fingerprinting, Wi-Fi Sniffing, and Visual Network Mapping.
+* **Usage:** `sudo python3 scripts/scanner.py`
+
+### 🌐 Web Audit Tool (`scripts/web_audit.py`)
+Passive web server security assessment.
+* **Features:** TLS/SSL inspection, Security Header analysis (HSTS, CSP), Sensitive path discovery (`.env`, `.git`), and automated `.txt` reporting.
+* **Usage:** `python3 scripts/web_audit.py [target_url]`
