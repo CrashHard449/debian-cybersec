@@ -1,3 +1,5 @@
    scapy
    requests
    python-nmap
+   networkx
+   matplotlib
