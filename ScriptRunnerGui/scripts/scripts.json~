@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Web Audit",
+    "script": "web_audit.py",
+    "description": "Scans a website or local IP for HTTP security headers, TLS certificate status, open web ports, and exposed paths, saving a readable .txt report.",
+    "args": []
+  },
+  {
+    "name": "Sample Live Counter",
+    "script": "sample_counter.py",
+    "description": "Quick test script that prints live progress lines every second to verify real-time terminal streaming.",
+    "args": []
+  }
+]

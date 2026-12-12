@@ -1,0 +1,142 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ScriptRunnerGui.MainWindow"
+        Title="Debian CyberSec - Script Runner"
+        Width="980"
+        Height="640"
+        MinWidth="760"
+        MinHeight="480"
+        Background="#111827">
+
+    <Grid Margin="14" ColumnDefinitions="290,12,*" RowDefinitions="Auto,*">
+        <!-- Top Header Bar -->
+        <Border Grid.Row="0" Grid.ColumnSpan="3"
+                Background="#1F2937"
+                CornerRadius="8"
+                Padding="14,10"
+                Margin="0,0,0,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Vertical" Spacing="2">
+                    <TextBlock Text="Python Script Launcher &amp; Live Output"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#F9FAFB" />
+                    <TextBlock x:Name="StatusText"
+                               Text="Ready — hover a script for description, double-click to run."
+                               FontSize="12"
+                               Foreground="#9CA3AF" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button x:Name="ReloadButton"
+                            Content="Reload JSON"
+                            Click="OnReloadClick"
+                            Padding="12,6" />
+                    <Button x:Name="StopButton"
+                            Content="Stop Process"
+                            Click="OnStopClick"
+                            IsEnabled="False"
+                            Padding="12,6" />
+                    <Button x:Name="ClearButton"
+                            Content="Clear Output"
+                            Click="OnClearClick"
+                            Padding="12,6" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Left Panel: Scripts List -->
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="#1F2937"
+                CornerRadius="8"
+                Padding="10">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="SCRIPTS (scripts/scripts.json)"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#9CA3AF"
+                           Margin="4,0,0,8" />
+
+                <ListBox x:Name="ScriptsListBox"
+                         Background="#111827"
+                         BorderThickness="1"
+                         BorderBrush="#374151"
+                         CornerRadius="6"
+                         DoubleTapped="OnScriptDoubleTapped">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="8,6" Background="Transparent" ToolTip.Tip="{Binding Description}">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="#F3F4F6" />
+                                    <TextBlock Text="{Binding Script}"
+                                               FontSize="11"
+                                               Foreground="#60A5FA" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Right Panel: Embedded Terminal Output -->
+        <Border Grid.Row="1" Grid.Column="2"
+                Background="#090D16"
+                BorderBrush="#374151"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="10">
+            <DockPanel LastChildFill="True">
+                <Border DockPanel.Dock="Top"
+                        Background="#111827"
+                        CornerRadius="6"
+                        Padding="10,6"
+                        Margin="0,0,0,8">
+                    <DockPanel LastChildFill="True">
+                        <TextBlock x:Name="ActiveScriptLabel"
+                                   Text="TERMINAL OUTPUT (IDLE)"
+                                   FontFamily="DejaVu Sans Mono, Consolas, Monospace"
+                                   FontSize="11.5"
+                                   FontWeight="Bold"
+                                   Foreground="#34D399"
+                                   VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+
+                <!-- Optional Input Row for scripts that prompt with input() -->
+                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                    <TextBox x:Name="StdinInputBox"
+                             Grid.Column="0"
+                             Watermark="Optional input sent to script stdin (press Enter)..."
+                             FontFamily="DejaVu Sans Mono, Consolas, Monospace"
+                             FontSize="12"
+                             Background="#111827"
+                             Foreground="#E5E7EB"
+                             KeyDown="OnStdinKeyDown"
+                             Margin="0,0,8,0" />
+                    <Button x:Name="SendInputButton"
+                            Grid.Column="1"
+                            Content="Send"
+                            Click="OnSendInputClick"
+                            IsEnabled="False"
+                            Padding="14,6" />
+                </Grid>
+
+                <ScrollViewer x:Name="OutputScrollViewer"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="OutputTextBlock"
+                                         Text=""
+                                         FontFamily="DejaVu Sans Mono, Consolas, Monospace"
+                                         FontSize="12"
+                                         Foreground="#E5E7EB"
+                                         TextWrapping="NoWrap" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
