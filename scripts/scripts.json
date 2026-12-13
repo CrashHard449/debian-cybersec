@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Web Audit",
+    "script": "web_audit.py",
+    "description": "Scans a website or local IP for HTTP security headers, TLS certificate status, open web ports, and exposed paths, saving a readable .txt report.",
+    "args": []
+  },
+  {
+    "name": "Sample Live Counter",
+    "script": "sample_counter.py",
+    "description": "Quick test script that prints live progress lines every second to verify real-time terminal streaming.",
+    "args": []
+  },
+    {
+    "name": "Scanner",
+    "script": "scanner.py",
+    "description": "This interactive Linux network security script uses Scapy, NetworkX, and Matplotlib to toggle wireless monitor mode, sniff and save traffic with passive OS fingerprinting, detect and mitigate ARP spoofing attacks, visualize local network topologies, and craft custom packets.",
+    "args": []
+  }
+]
