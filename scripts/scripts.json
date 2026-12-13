@@ -11,7 +11,7 @@
     "description": "Quick test script that prints live progress lines every second to verify real-time terminal streaming.",
     "args": []
   },
-    {
+  {
     "name": "Scanner",
     "script": "scanner.py",
     "description": "This interactive Linux network security script uses Scapy, NetworkX, and Matplotlib to toggle wireless monitor mode, sniff and save traffic with passive OS fingerprinting, detect and mitigate ARP spoofing attacks, visualize local network topologies, and craft custom packets.",
